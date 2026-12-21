@@ -297,7 +297,7 @@ accueil_ui <- tagList(
       div(class = "hero-art", route_svg)),
   
   div(class = "stat-strip",
-      stat_block("Jeux de données", "3", "EIL51 · PR226 · NRW1379", icon_name = "database", accent = "blue"),
+      stat_block("Jeux de données", "6", "EIL51 · PR226 · NRW1379 · ...", icon_name = "database", accent = "blue"),
       stat_block("Algorithmes", "3", "Exact · heuristique · métaheuristique", icon_name = "gears", accent = "green"),
       stat_block("Approches d'optimisation", "3", "Optimalité contre rapidité", icon_name = "bullseye", accent = "orange")),
   

@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  delivery-optimization:
+    build: .
+    image: delivery-optimization:latest
+    container_name: delivery-optimization-app
+    ports:
+      - "3838:3838"
+    environment:
+      - RETICULATE_PYTHON=/opt/venv/bin/python3
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3838/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

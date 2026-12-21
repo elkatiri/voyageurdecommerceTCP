@@ -1,0 +1,39 @@
+# PersistentVolume for datasets
+# Note: By default, datasets are baked into the Docker image via COPY instructions.
+# This PV is only needed if you want to mount external dataset data at runtime
+# without rebuilding the image. For most use cases, leave this unset or commented out.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: delivery-optimization-datasets
+  namespace: delivery-optimization
+  labels:
+    app: delivery-optimization
+spec:
+  capacity:
+    storage: 100Mi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  # Storage class name should match your cluster's configured storage class
+  # storageClassName: standard
+  hostPath:
+    path: "/data/datasets"
+    type: DirectoryOrCreate
+
+---
+# PersistentVolumeClaim to claim the above PV
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: delivery-optimization-datasets-claim
+  namespace: delivery-optimization
+  labels:
+    app: delivery-optimization
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi
+  # storageClassName: standard

@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: delivery-optimization-ingress
+  namespace: delivery-optimization
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+    - host: delivery-optimization.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: delivery-optimization
+                port:
+                  number: 3838
+  tls:
+    - hosts:
+        - delivery-optimization.example.com
+      secretName: delivery-optimization-tls

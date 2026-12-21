@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: delivery-optimization
+  namespace: delivery-optimization
+  labels:
+    app: delivery-optimization
+spec:
+  type: ClusterIP
+  selector:
+    app: delivery-optimization
+  ports:
+    - name: shiny
+      protocol: TCP
+      port: 3838
+      targetPort: 3838

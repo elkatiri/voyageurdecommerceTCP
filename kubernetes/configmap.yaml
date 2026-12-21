@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: delivery-optimization-config
+  namespace: delivery-optimization
+labels:
+  app: delivery-optimization
+data:
+  # Reticulate Python interpreter path configuration
+  RETICULATE_PYTHON: "/opt/venv/bin/python3"
+  # Application settings
+  APP_NAME: "delivery-optimization"
+  # Algorithm settings
+  DEFAULT_ALGO: "greedy"
+  # Dataset paths (relative to container)
+  DATASET_DIR: "/srv/shiny-server/delivery-optimization/datasets"
+  RESULTS_DIR: "/srv/shiny-server/delivery-optimization/results"
+  # Python environment path
+  VENV_PATH: "/opt/venv"
