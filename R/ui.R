@@ -297,7 +297,7 @@ accueil_ui <- tagList(
       div(class = "hero-art", route_svg)),
   
   div(class = "stat-strip",
-      stat_block("Jeux de données", "2", "EIL51 · PR226", icon_name = "database", accent = "blue"),
+      stat_block("Jeux de données", "3", "EIL51 · PR226 · NRW1379", icon_name = "database", accent = "blue"),
       stat_block("Algorithmes", "3", "Exact · heuristique · métaheuristique", icon_name = "gears", accent = "green"),
       stat_block("Approches d'optimisation", "3", "Optimalité contre rapidité", icon_name = "bullseye", accent = "orange")),
   
@@ -338,7 +338,8 @@ donnees_ui <- tagList(
                               "PR226 - 226 points" = "datasets/pr226.tsp",
                               "BERLIN52 - 52 points" = "datasets/berlin52.tsp",
                               "EIL76 - 76 points" = "datasets/eil76.tsp",
-                              "CH130 - 130 points" = "datasets/ch130.tsp"),
+                              "CH130 - 130 points" = "datasets/ch130.tsp",
+                              "NRW1379 - 1379 points" = "datasets/nrw1379.tsp"),
                   width = "100%"),
       p(class = "hint", "Utilisé par la simulation et la comparaison.")
     ),
@@ -416,7 +417,8 @@ comparaison_ui <- tagList(
                                     "PR226 - 226 points" = "datasets/pr226.tsp",
                                     "BERLIN52 - 52 points" = "datasets/berlin52.tsp",
                                     "EIL76 - 76 points" = "datasets/eil76.tsp",
-                                    "CH130 - 130 points" = "datasets/ch130.tsp"),
+                                    "CH130 - 130 points" = "datasets/ch130.tsp",
+                                    "NRW1379 - 1379 points" = "datasets/nrw1379.tsp"),
                         width = "100%", selectize = FALSE)),
         div(style = "flex: 1; color: var(--muted); font-size: 0.85rem;",
             "Compare Branch & Bound, Glouton et Génétique sur le dataset sélectionné."),
