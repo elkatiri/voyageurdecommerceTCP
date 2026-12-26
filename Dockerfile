@@ -82,9 +82,10 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # ==========================================
 RUN python -c "import sys; print('Python executable:', sys.executable)"
 
-# Tests are documented and can be run locally:
+# Tests can be run locally with the shell script (requires R 'testthat'):
 #   chmod +x run_all_tests.sh && ./run_all_tests.sh
-# (requires R package 'testthat', not included in base image)
+# Python tests use the venv pytest: /opt/venv/bin/pytest
+# Full R test suite needs testthat installed separately
 
 # ==========================================
 # 9. Permissions
