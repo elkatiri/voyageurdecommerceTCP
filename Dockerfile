@@ -2,7 +2,7 @@
 # ==========================================
 # Base image
 # ==========================================
-FROM rocker/shiny:4.3
+FROM --platform=linux/amd64 rocker/shiny:latest
 
 # ==========================================
 # 1. System dependencies and Python
@@ -74,7 +74,8 @@ ENV RETICULATE_PYTHON="/opt/venv/bin/python3"
 # 7. Install Python dependencies
 # ==========================================
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir pytest
 
 # ==========================================
 # 8. Verify Python and Run Tests
