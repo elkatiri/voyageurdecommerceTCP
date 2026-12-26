@@ -5,7 +5,7 @@
 FROM rocker/shiny:4.3.3
 
 # ==========================================
-# 1. Install system dependencies and Python
+# 1. System dependencies and Python
 # ==========================================
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
@@ -13,9 +13,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-venv \
     python3-dev \
     build-essential \
+    cmake \
     libcurl4-openssl-dev \
     libssl-dev \
     libxml2-dev \
+    libsqlite3-dev \
     libgdal-dev \
     libudunits2-dev \
     libgeos-dev \
@@ -34,10 +36,10 @@ RUN R -e "options(repos = c(CRAN = 'https://cloud.r-project.org')); \
       'reticulate', \
       'ggplot2', \
       'shinyjs' \
-    ), dependencies = TRUE)"
+    ))"
 
 # ==========================================
-# 3. Verify R packages installation
+# 3. Verify R packages
 # ==========================================
 RUN R -e "packages <- c('shiny', 'leaflet', 'DT', 'bslib', 'reticulate', 'ggplot2', 'shinyjs'); \
     missing <- packages[!packages %in% rownames(installed.packages())]; \
@@ -45,7 +47,7 @@ RUN R -e "packages <- c('shiny', 'leaflet', 'DT', 'bslib', 'reticulate', 'ggplot
     print('All R packages installed successfully')"
 
 # ==========================================
-# 4. Set working directory
+# 4. Working directory
 # ==========================================
 WORKDIR /srv/shiny-server/delivery-optimization
 
@@ -60,7 +62,7 @@ COPY app.R ./
 COPY requirements.txt ./
 
 # ==========================================
-# 6. Create Python virtual environment
+# 6. Python virtual environment
 # ==========================================
 RUN python3 -m venv /opt/venv
 
@@ -74,12 +76,12 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
 # ==========================================
-# 8. Verify Python installation
+# 8. Verify Python
 # ==========================================
 RUN python -c "import sys; print('Python executable:', sys.executable)"
 
 # ==========================================
-# 9. Configure permissions
+# 9. Permissions
 # ==========================================
 RUN mkdir -p results && \
     chown -R shiny:shiny /srv/shiny-server/delivery-optimization
@@ -90,7 +92,7 @@ RUN mkdir -p results && \
 EXPOSE 3838
 
 # ==========================================
-# 11. Start Shiny application
+# 11. Start application
 # ==========================================
 CMD ["R", "-e", "shiny::runApp('/srv/shiny-server/delivery-optimization', host='0.0.0.0', port=3838)"]
 
