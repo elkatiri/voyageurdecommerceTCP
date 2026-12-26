@@ -60,6 +60,7 @@ COPY datasets/ ./datasets/
 COPY results/ ./results/
 COPY app.R ./
 COPY requirements.txt ./
+COPY test_python.py test_shiny.R run_all_tests.sh ./
 
 # ==========================================
 # 6. Python virtual environment
@@ -76,9 +77,12 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
 # ==========================================
-# 8. Verify Python
+# 8. Verify Python and Run Tests
 # ==========================================
 RUN python -c "import sys; print('Python executable:', sys.executable)"
+
+# Run tests during build to ensure image integrity
+RUN chmod +x run_all_tests.sh && ./run_all_tests.sh
 
 # ==========================================
 # 9. Permissions

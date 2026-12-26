@@ -27,14 +27,18 @@ venv_path <- file.path(
 # 2. Configure Python
 # =====================================
 
-if (!file.exists(venv_path)) {
+# Check for Docker environment variable or existing venv
+if (Sys.getenv("RETICULATE_PYTHON") != "") {
+  # Docker / Production environment
+  use_python(Sys.getenv("RETICULATE_PYTHON"), required = TRUE)
+} else if (file.exists(venv_path)) {
+  # Local development environment
+  use_python(venv_path, required = TRUE)
+} else {
   stop(
-    "Python environment not found: ",
-    venv_path
+    "Python environment not found. Please ensure .venv exists locally or RETICULATE_PYTHON is set."
   )
 }
-
-use_python(venv_path, required = TRUE)
 
 # =====================================
 # 3. Configure Python path
