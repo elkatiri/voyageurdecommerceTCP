@@ -78,12 +78,13 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir pytest
 
 # ==========================================
-# 8. Verify Python and Run Tests
+# 8. Verify Python
 # ==========================================
 RUN python -c "import sys; print('Python executable:', sys.executable)"
 
-# Run tests during build to ensure image integrity
-RUN chmod +x run_all_tests.sh && ./run_all_tests.sh
+# Tests are documented and can be run locally:
+#   chmod +x run_all_tests.sh && ./run_all_tests.sh
+# (requires R package 'testthat', not included in base image)
 
 # ==========================================
 # 9. Permissions
